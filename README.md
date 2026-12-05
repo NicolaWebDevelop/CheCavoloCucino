@@ -2,7 +2,7 @@
 
 <img src="./src/assets/LogoCavoloinCucina.png" alt="Logo Cosa Cavolo Cucino?" width="190" />
 
-# 🥦 Cosa Cavolo Cucino?
+# 🥦 Che Cavolo Cucino?
 
 ### Un ingrediente. Tante cose buone.
 
