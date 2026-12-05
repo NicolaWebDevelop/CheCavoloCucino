@@ -1,0 +1,396 @@
+
+.timer-cucina {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  width: 100%;
+  max-width: 560px;
+  min-width: 0;
+  margin: 2rem auto;
+  padding: 2rem;
+  box-sizing: border-box;
+
+  // STESSO VETRO DEL MENU
+  background: var(--glass-background);
+  border: var(--glass-border);
+  border-radius: var(--glass-radius);
+  box-shadow: var(--glass-shadow);
+
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+
+  color: var(--text, #263c2d);
+
+  // Rimane fermo rispetto alla scheda Preparazione.
+  transition: box-shadow 0.3s ease;
+
+  // INTESTAZIONE
+  &__intestazione {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.8rem;
+
+    h2 {
+      margin: 0 0 0.3rem;
+      color: var(--text, #263c2d);
+      font-size: clamp(1.2rem, 2vw, 1.6rem);
+    }
+
+    p {
+      margin: 0;
+      color: var(--text-muted, #65715f);
+      font-size: 0.9rem;
+    }
+  }
+
+  // ICONA
+  &__icona {
+    display: grid;
+    place-items: center;
+
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+
+    font-size: 1.8rem;
+
+    background: rgb(255 255 255 / 18%);
+    border: 1px solid rgb(255 255 255 / 40%);
+    border-radius: 16px;
+
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 28%),
+      0 4px 12px rgb(0 0 0 / 10%);
+  }
+
+  // IMPOSTAZIONI MINUTI
+  &__impostazioni {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  &__selettore {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+
+    button,
+    input {
+      height: 40px;
+
+      background: rgb(255 255 255 / 55%);
+      border: 1px solid rgb(255 255 255 / 40%);
+      border-radius: 10px;
+
+      color: #254d37;
+      font: inherit;
+    }
+
+    button {
+      width: 40px;
+      flex-shrink: 0;
+
+      cursor: pointer;
+      font-size: 1.2rem;
+
+      transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+
+      &:hover:not(:disabled) {
+        background: rgb(255 255 255 / 80%);
+        transform: scale(1.05);
+      }
+
+      &:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+    }
+
+    input {
+      width: 60px;
+      text-align: center;
+
+      &:disabled {
+        opacity: 0.65;
+      }
+    }
+  }
+
+  // DISPLAY DIGITALE
+  &__display {
+    display: block;
+    margin: 1.8rem 0;
+
+    text-align: center;
+    font-size: clamp(2.8rem, 5vw, 5rem);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+    line-height: 1.15;
+
+    color: var(--color-primary, #254d37);
+
+    text-shadow: 0 4px 18px rgb(0 0 0 / 12%);
+  }
+
+  // BARRA DI AVANZAMENTO
+  &__barra {
+    height: 10px;
+    overflow: hidden;
+
+    background: rgb(255 255 255 / 40%);
+    border-radius: 100px;
+
+    box-shadow: inset 0 2px 5px rgb(0 0 0 / 10%);
+
+    > div {
+      height: 100%;
+      border-radius: inherit;
+
+      background: linear-gradient(
+        90deg,
+        #688f65,
+        #254d37
+      );
+
+      box-shadow: 0 0 12px rgb(37 77 55 / 30%);
+
+      transition: width 200ms linear;
+    }
+  }
+
+  // PULSANTI
+  &__azioni {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.6rem;
+
+    button {
+      flex: 1;
+      min-width: 0;
+      padding: 0.85rem 0.7rem;
+
+      border-radius: 12px;
+
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+
+      transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+
+      &:hover {
+        transform: translateY(-2px);
+      }
+
+      &:active {
+        transform: scale(0.97);
+      }
+    }
+  }
+
+  // AVVIA / PAUSA
+  &__principale {
+    color: #fff;
+
+    background: linear-gradient(
+      135deg,
+      #356747,
+      #254d37
+    );
+
+    border: 1px solid rgb(37 77 55 / 65%);
+
+    box-shadow: 0 8px 20px rgb(37 77 55 / 20%);
+
+    &:hover {
+      box-shadow: 0 12px 26px rgb(37 77 55 / 30%);
+    }
+  }
+
+  // RESET CON EFFETTO VETRO
+  &__secondario {
+    color: #254d37;
+
+    background: rgb(255 255 255 / 48%);
+    border: 1px solid rgb(255 255 255 / 60%);
+
+    &:hover {
+      background: rgb(255 255 255 / 75%);
+    }
+  }
+
+  // ACCESSIBILITA'
+  &__selettore button,
+  &__selettore input,
+  &__azioni button {
+    &:focus-visible {
+      outline: 3px solid var(--focus, #68813d);
+      outline-offset: 3px;
+    }
+  }
+
+  // TEMPO SCADUTO
+  &__avviso {
+    margin: 1.5rem 0 0;
+    padding: 1rem;
+
+    background: rgb(232 239 223 / 75%);
+    border: 1px solid rgb(255 255 255 / 50%);
+    border-radius: 12px;
+
+    color: #254d37;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  // FALLBACK SENZA BLUR
+  @supports not (backdrop-filter: blur(1px)) {
+    background: #e8efdf;
+  }
+
+  // SMARTPHONE
+  @media (max-width: 480px) {
+    padding: 1.3rem;
+
+    &__azioni {
+      flex-direction: column;
+    }
+
+    &__intestazione {
+      gap: 0.75rem;
+    }
+  }
+
+  // MOVIMENTO RIDOTTO
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+
+    &__azioni button,
+    &__selettore button {
+      transition: none;
+
+      &:hover {
+        transform: none;
+      }
+    }
+  }
+}
+
+/* VETRO SATINATO ESCLUSIVO DEL TIMER */
+
+.timer-cucina {
+  background: linear-gradient(
+    145deg,
+    rgb(46 86 61 / 94%) 0%,
+    rgb(27 57 40 / 96%) 100%
+  );
+
+  border: 1px solid rgb(255 255 255 / 35%);
+
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 35%),
+    inset 0 -1px 0 rgb(0 0 0 / 15%),
+    0 15px 35px rgb(18 45 28 / 28%);
+
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+
+  color: #fff;
+
+  &:hover {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 45%),
+      0 22px 45px rgb(18 45 28 / 35%);
+  }
+
+  &__intestazione {
+    h2 {
+      color: #fff;
+    }
+
+    p {
+      color: #d5e7d7;
+    }
+  }
+
+  &__impostazioni label {
+    color: #fff;
+  }
+
+  &__display {
+    color: #fff;
+    text-shadow: 0 4px 20px rgb(0 0 0 / 25%);
+  }
+
+  &__icona {
+    background: rgb(255 255 255 / 12%);
+    border-color: rgb(255 255 255 / 25%);
+  }
+
+  &__selettore {
+    button,
+    input {
+      color: #fff;
+      background: rgb(255 255 255 / 12%);
+      border-color: rgb(255 255 255 / 28%);
+    }
+
+    button:hover:not(:disabled) {
+      background: rgb(255 255 255 / 24%);
+    }
+  }
+
+  &__barra {
+    background: rgb(255 255 255 / 15%);
+
+    > div {
+      background: linear-gradient(
+        90deg,
+        #a8d8a5,
+        #70b87a
+      );
+    }
+  }
+
+  &__principale {
+    color: #254d37;
+    background: #e8efdf;
+    border-color: rgb(255 255 255 / 45%);
+
+    &:hover {
+      background: #fff;
+    }
+  }
+
+  &__secondario {
+    color: #fff;
+    background: rgb(255 255 255 / 12%);
+    border-color: rgb(255 255 255 / 30%);
+
+    &:hover {
+      background: rgb(255 255 255 / 24%);
+    }
+  }
+
+  &__avviso {
+    color: #254d37;
+    background: #e8efdf;
+  }
+}

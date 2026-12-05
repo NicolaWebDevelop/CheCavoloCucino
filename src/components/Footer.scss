@@ -1,0 +1,196 @@
+.site-footer {
+  // Dimensioni originali, background condiviso con la sezione padre
+  width: 100%;
+  margin: 0;
+  padding-block: 24px;
+  background: transparent;
+  color: #fff;
+  font-size: 12px;
+  text-align: center;
+
+  &__glass {
+    display: grid;
+    gap: 8px;
+    padding: 24px;
+    border: 1px solid rgb(255 255 255 / 40%);
+    border-radius: 20px;
+    background-color: rgb(16 25 18 / 24%);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 20%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: #e0edb8;
+    }
+  }
+}
+
+
+/* ==========================================
+   POPUP COPYRIGHT - EFFETTO VETRO
+   Nessuna modifica al background o alle dimensioni del Footer
+========================================== */
+
+.site-footer__copyright-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color 180ms ease;
+
+  &:hover { color: #e0edb8; }
+  &:focus-visible {
+    outline: 2px solid #e0edb8;
+    outline-offset: 4px;
+  }
+
+  span { font-size: 15px; line-height: 1; }
+}
+
+.copyright-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(460px, calc(100% - 32px));
+  max-width: 460px;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid rgb(255 255 255 / 42%);
+  border-radius: 24px;
+  color: #f7fff6;
+  text-align: center;
+  background:
+    linear-gradient(145deg,
+      rgb(255 255 255 / 17%) 0%,
+      rgb(255 255 255 / 4%) 48%,
+      rgb(17 45 29 / 20%) 100%),
+    rgb(27 68 45 / 92%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 35%),
+    0 24px 80px rgb(3 23 12 / 45%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  backdrop-filter: blur(22px) saturate(145%);
+
+  &::backdrop {
+    background: rgb(5 21 12 / 68%);
+    -webkit-backdrop-filter: blur(7px);
+    backdrop-filter: blur(7px);
+  }
+
+  &__content {
+    display: grid;
+    justify-items: center;
+    gap: 16px;
+    position: relative;
+    padding: clamp(24px, 5vw, 36px);
+  }
+
+  &__close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    box-sizing: border-box;
+    line-height: 0;
+    border: 1px solid rgb(255 255 255 / 25%);
+    border-radius: 50%;
+    background: rgb(255 255 255 / 12%);
+    color: #fff;
+    cursor: pointer;
+
+    svg {
+      display: block;
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+    }
+
+    &:hover { background: rgb(255 255 255 / 22%); }
+  }
+
+  &__symbol {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border: 1px solid rgb(255 255 255 / 40%);
+    border-radius: 20px;
+    background: rgb(255 255 255 / 14%);
+    font-size: 32px;
+    font-weight: 700;
+  }
+
+  h2 {
+    margin: 0;
+    color: #fff;
+    font-family: var(--font-heading, inherit);
+    font-size: clamp(24px, 5vw, 30px);
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0;
+    color: rgb(243 255 240 / 88%);
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  &__action {
+    width: 100%;
+    padding: 13px 18px;
+    border: 1px solid rgb(255 255 255 / 70%);
+    border-radius: 13px;
+    background: #e8efdf;
+    color: #254d37;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 180ms ease;
+
+    &:hover { background: #fff; }
+  }
+
+  button:focus-visible {
+    outline: 3px solid #cce6b8;
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer__copyright-trigger,
+  .copyright-dialog__action { transition: none; }
+}
+
+
+/* ==========================================
+   DISTANZA FOOTER DAL CONTENUTO
+========================================== */
+// HOME
+.how-it-works-background > .site-footer {
+  margin-top: 100px;
+}
+
+// DETTAGLIO RICETTE
+.recipe-detail__cooking > .site-footer {
+  margin-top: 80px;
+}
