@@ -24,7 +24,7 @@ Un'applicazione web per scoprire ricette vegetariane, esplorare gli ingredienti 
 
 ## ✨ Il progetto
 
-**Cosa Cavolo Cucino?** nasce da una domanda quotidiana: *«Che cosa preparo oggi?»*
+**Che Cavolo Cucino?** nasce da una domanda quotidiana: *«Che cosa preparo oggi?»*
 
 Basta cercare un ingrediente o un piatto per trovare proposte vegetariane. Ogni ricetta ha una pagina dedicata con immagine, ingredienti, tempi, porzioni e passaggi di preparazione, quando disponibili dal servizio dati.
 
