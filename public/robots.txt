@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cosacavolocucino.netlify.app/sitemap.xml
