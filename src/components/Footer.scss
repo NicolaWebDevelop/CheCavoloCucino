@@ -194,3 +194,13 @@
 .recipe-detail__cooking > .site-footer {
   margin-top: 80px;
 }
+
+
+/* Mobile: la firma e il copyright restano su una riga dedicata.
+   Il layout desktop non cambia. */
+@media (max-width: 767px) {
+  .site-footer__author {
+    display: block;
+    margin-top: 6px;
+  }
+}
