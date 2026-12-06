@@ -36,6 +36,8 @@ export default function VideoSfondo({
     }
 
     function aggiornaVideo() {
+      if (!video) return
+
       osservatore?.disconnect()
       osservatore = null
 
@@ -48,6 +50,8 @@ export default function VideoSfondo({
       if (video.hasAttribute('src')) return
 
       function avviaVideo() {
+        if (!video) return
+
         video.src = src
         video.load()
         void video.play().catch(() => {
