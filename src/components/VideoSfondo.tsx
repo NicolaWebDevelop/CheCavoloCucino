@@ -21,33 +21,67 @@ export default function VideoSfondo({
     const video = videoRef.current
     if (!video) return
 
-    const caricaVideo = () => {
-      if (video.dataset.loaded === 'true') return
-      video.dataset.loaded = 'true'
-      video.src = src
-      video.load()
-      void video.play().catch(() => {
-        // Il poster resta visibile se l'autoplay viene bloccato.
-      })
+    const schermoDesktop = window.matchMedia('(min-width: 768px)')
+    const movimentoConsentito = window.matchMedia('(prefers-reduced-motion: no-preference)')
+    let osservatore: IntersectionObserver | null = null
+
+    function fermaVideo() {
+      osservatore?.disconnect()
+      osservatore = null
+      video?.pause()
+      if (video?.hasAttribute('src')) {
+        video.removeAttribute('src')
+        video.load()
+      }
     }
 
-    if (typeof IntersectionObserver === 'undefined') {
-      caricaVideo()
-      return
+    function aggiornaVideo() {
+      osservatore?.disconnect()
+      osservatore = null
+
+      // Su mobile non viene nemmeno scaricato l'MP4.
+      if (!schermoDesktop.matches || !movimentoConsentito.matches) {
+        fermaVideo()
+        return
+      }
+
+      if (video.hasAttribute('src')) return
+
+      function avviaVideo() {
+        video.src = src
+        video.load()
+        void video.play().catch(() => {
+          // Se l'autoplay non è consentito, resta visibile la foto di sfondo.
+        })
+      }
+
+      if (typeof IntersectionObserver === 'undefined') {
+        avviaVideo()
+        return
+      }
+
+      osservatore = new IntersectionObserver(
+        (voci) => {
+          if (voci.some((voce) => voce.isIntersecting)) {
+            osservatore?.disconnect()
+            osservatore = null
+            avviaVideo()
+          }
+        },
+        { rootMargin: '200px 0px' },
+      )
+      osservatore.observe(video)
     }
 
-    const osservatore = new IntersectionObserver(
-      (voci) => {
-        if (voci.some((voce) => voce.isIntersecting)) {
-          caricaVideo()
-          osservatore.disconnect()
-        }
-      },
-      { rootMargin: '200px 0px' },
-    )
+    aggiornaVideo()
+    schermoDesktop.addEventListener('change', aggiornaVideo)
+    movimentoConsentito.addEventListener('change', aggiornaVideo)
 
-    osservatore.observe(video)
-    return () => osservatore.disconnect()
+    return () => {
+      schermoDesktop.removeEventListener('change', aggiornaVideo)
+      movimentoConsentito.removeEventListener('change', aggiornaVideo)
+      fermaVideo()
+    }
   }, [attivo, src])
 
   if (!attivo) return null
