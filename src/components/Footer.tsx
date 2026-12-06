@@ -15,6 +15,7 @@ export default function Footer() {
         <p>
           Realizzato con tanto amore ❤️ e un po’ di codice 💻{' '}
           <a
+            className="site-footer__author"
             href="https://webnicoladesign.netlify.app/"
             target="_blank"
             rel="noopener noreferrer"
