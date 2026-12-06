@@ -2,7 +2,6 @@
   // Dimensioni originali, background condiviso con la sezione padre
   width: 100%;
   margin: 0;
-  padding-block: 24px;
   background: transparent;
   color: #fff;
   font-size: 12px;
@@ -193,4 +192,18 @@
 // DETTAGLIO RICETTE
 .recipe-detail__cooking > .site-footer {
   margin-top: 80px;
+}
+
+.site-footer__mobile-break {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .site-footer__mobile-break {
+    display: initial;
+  }
+
+  .site-footer__author {
+    display: inline;
+  }
 }
