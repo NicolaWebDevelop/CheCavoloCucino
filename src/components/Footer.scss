@@ -2,7 +2,6 @@
   // Dimensioni originali, background condiviso con la sezione padre
   width: 100%;
   margin: 0;
-  padding-block: 24px;
   background: transparent;
   color: #fff;
   font-size: 12px;
@@ -195,12 +194,16 @@
   margin-top: 80px;
 }
 
+.site-footer__mobile-break {
+  display: none;
+}
 
-/* Mobile: la firma e il copyright restano su una riga dedicata.
-   Il layout desktop non cambia. */
 @media (max-width: 767px) {
+  .site-footer__mobile-break {
+    display: initial;
+  }
+
   .site-footer__author {
-    display: block;
-    margin-top: 6px;
+    display: inline;
   }
 }

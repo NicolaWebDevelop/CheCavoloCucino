@@ -14,6 +14,7 @@ export default function Footer() {
       <div className="site-footer__glass">
         <p>
           Realizzato con tanto amore ❤️ e un po’ di codice 💻{' '}
+          <br className="site-footer__mobile-break" />
           <a
             className="site-footer__author"
             href="https://webnicoladesign.netlify.app/"
