@@ -255,7 +255,10 @@ function App() {
                         className="recipe-card__image"
                         src={ricetta.image}
                         alt=""
+                        width={312}
+                        height={231}
                         loading="lazy"
+                        decoding="async"
                       />
                     ) : (
                       <div className="recipe-card__placeholder">
